@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SockJS Test Server</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        #log {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        .message {
+            margin: 5px 0;
+            padding: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .server {
+            color: blue;
+        }
+        .client {
+            color: green;
+        }
+        .system {
+            color: red;
+            font-style: italic;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 8px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>SockJS Test Server</h1>
+    <div id="log"></div>
+    <div>
+        <input type="text" id="message" placeholder="Type a message...">
+        <button id="send">Send</button>
+        <button id="connect">Connect</button>
+        <button id="disconnect">Disconnect</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script>
+        const logElement = document.getElementById('log');
+        const messageInput = document.getElementById('message');
+        const sendButton = document.getElementById('send');
+        const connectButton = document.getElementById('connect');
+        const disconnectButton = document.getElementById('disconnect');
+        
+        let sockjs = null;
+
+        function log(message, type) {
+            const msgElement = document.createElement('div');
+            msgElement.className = `message ${type}`;
+            msgElement.textContent = message;
+            logElement.appendChild(msgElement);
+            logElement.scrollTop = logElement.scrollHeight;
+        }
+
+        function connect() {
+            if (sockjs) {
+                log('Already connected', 'system');
+                return;
+            }
+
+            log('Connecting to SockJS server...', 'system');
+            sockjs = new SockJS('/sockjs');
+
+            sockjs.onopen = function() {
+                log('Connection established', 'system');
+            };
+
+            sockjs.onmessage = function(e) {
+                log(`Received: ${e.data}`, 'server');
+            };
+
+            sockjs.onclose = function() {
+                log('Connection closed', 'system');
+                sockjs = null;
+            };
+        }
+
+        function disconnect() {
+            if (!sockjs) {
+                log('Not connected', 'system');
+                return;
+            }
+            sockjs.close();
+            sockjs = null;
+        }
+
+        function sendMessage() {
+            if (!sockjs) {
+                log('Not connected', 'system');
+                return;
+            }
+
+            const message = messageInput.value.trim();
+            if (message) {
+                sockjs.send(message);
+                log(`Sent: ${message}`, 'client');
+                messageInput.value = '';
+            }
+        }
+
+        connectButton.addEventListener('click', connect);
+        disconnectButton.addEventListener('click', disconnect);
+        sendButton.addEventListener('click', sendMessage);
+        
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Connect automatically when the page loads
+        window.addEventListener('load', connect);
+    </script>
+</body>
+</html>
