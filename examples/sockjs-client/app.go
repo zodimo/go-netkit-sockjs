@@ -58,9 +58,9 @@ func (a *Application) Start(ctx context.Context) error {
 			log.Println("Application: message loop...")
 			select {
 			case <-a.ctx.Done():
-				log.Println("Application context done...<<<<<<<<<<<<<<<<<<<<<<<<<<<<<")
+				log.Println("Application context done")
 				return
-			case <-time.After(10 * time.Millisecond):
+			case <-time.After(500 * time.Millisecond):
 				startTime := time.Now()
 				message := "Hello, world!, now is " + time.Now().Format(time.RFC3339)
 				log.Printf("START:[%s] Sending message...: %s\n", startTime.Format(time.RFC3339), message)
