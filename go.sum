@@ -1,0 +1,8 @@
+github.com/coder/websocket v1.8.14 h1:9L0p0iKiNOibykf283eHkKUHHrpG7f65OE3BhhO7v9g=
+github.com/coder/websocket v1.8.14/go.mod h1:NX3SzP+inril6yawo5CQXx8+fk145lPDC6pumgx0mVg=
+github.com/dchest/uniuri v1.2.0 h1:koIcOUdrTIivZgSLhHQvKgqdWZq5d7KdMEWF1Ud6+5g=
+github.com/dchest/uniuri v1.2.0/go.mod h1:fSzm4SLHzNZvWLvWJew423PhAzkpNQYq+uNLq4kxhkY=
+github.com/zodimo/go-mealy v0.1.2 h1:Wwq/dCXH+uy/J7z1Z9Eyooeg8d/n4lqXsWjN0ve/EcU=
+github.com/zodimo/go-mealy v0.1.2/go.mod h1:Hgj8V/Fk+YqUTIzXF1XlISb765bzhCKOu5E/bwcV9Yo=
+github.com/zodimo/go-netkit v0.2.2 h1:UTfxqvAoQW8jsJLGKtKVGhAx2Q2E1VyJZy8/EDDd7cA=
+github.com/zodimo/go-netkit v0.2.2/go.mod h1:QpiMOAYrpU1ZSIqSmDpNBR+ijlHXrEVPJAE+JB7GZYM=
